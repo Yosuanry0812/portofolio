@@ -63,14 +63,18 @@ const getGitHub = unstable_cache(
       return snapshot;
     }
   },
-  ["portfolio-github-v1"],
-  { revalidate: 3600 },
+  ["portfolio-github-v3"],
+  { revalidate: 600 },
 );
 
 export async function GET() {
-  return NextResponse.json(await getGitHub(), {
+  const live = await getGitHub();
+  // Jangan pernah menyajikan data lebih tua dari snapshot yang dibundel.
+  const data =
+    Date.parse(live.fetchedAt) >= Date.parse(snapshot.fetchedAt) ? live : snapshot;
+  return NextResponse.json(data, {
     headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, s-maxage=600, stale-while-revalidate=1800",
     },
   });
 }
