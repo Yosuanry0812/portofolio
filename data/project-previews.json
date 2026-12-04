@@ -1,5 +1,27 @@
 [
   {
+    "repository": "https://github.com/Yosuanry0812/PURA-PUSERING-JAGAT-PEJENG-VT",
+    "commit": "2eed48b6e50cb1cc0030fd7f181b272802c1c046",
+    "branch": "main",
+    "page": "/",
+    "render": "Live Vercel deployment https://pura-pusering-jagat-pejeng-vt.vercel.app (HTTP 200)",
+    "image": "/projects/pura-pusering-2eed48b6.webp",
+    "capturedAt": "2026-12-04T05:31:05.545Z",
+    "width": 1440,
+    "height": 960
+  },
+  {
+    "repository": "https://github.com/Yosuanry0812/gunung-kawi-vt",
+    "commit": "bcfb132d06f3c30ae12c116340beee4c4032d013",
+    "branch": "main",
+    "page": "/id",
+    "render": "Live Vercel deployment https://gunung-kawi-vt.vercel.app/id (HTTP 200)",
+    "image": "/projects/gunung-kawi-bcfb132d.webp",
+    "capturedAt": "2026-12-04T05:31:05.545Z",
+    "width": 1440,
+    "height": 960
+  },
+  {
     "repository": "https://github.com/Yosuanry0812/Keuangan_Pondok_Daun",
     "commit": "1ff6ea174171f358f66d47b4c109b83629981c70",
     "branch": "main",
@@ -34,12 +56,12 @@
   },
   {
     "repository": "https://github.com/Yosuanry0812/bangkiang-jaran-web",
-    "commit": "ee5998c27cae971d8f4c6b1ce1c86988dd6c8385",
+    "commit": "8ac86cea9883dba2fd24c914d29a08a6d038a131",
     "branch": "main",
     "page": "/",
-    "render": "Original Laravel Blade landing view and public assets; empty gallery/ticket collections, no database connection",
-    "image": "/projects/bangkiang-jaran-ee5998c2.webp",
-    "capturedAt": "2026-10-27T17:35:54.851Z",
+    "render": "Laravel Blade landing view with the repo public assets; temporary SQLite database seeded from the repo migrations, built Vite assets, empty gallery/ticket collections",
+    "image": "/projects/bangkiang-jaran-8ac86cea.webp",
+    "capturedAt": "2026-12-04T12:53:55.769Z",
     "width": 1440,
     "height": 960
   },
