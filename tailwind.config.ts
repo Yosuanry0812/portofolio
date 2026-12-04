@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -11,42 +10,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#0B0F17",
-        surface: "#0D1117",
-        line: "#1F2937",
+        bg: "var(--bg)",
+        raised: "var(--bg-raised)",
+        hover: "var(--bg-hover)",
+        line: "var(--line)",
+        "line-strong": "var(--line-strong)",
+        fg: "var(--fg)",
+        muted: "var(--fg-muted)",
+        dim: "var(--fg-dim)",
+        green: { DEFAULT: "var(--green)", soft: "var(--green-soft)" },
+        red: { DEFAULT: "var(--red)", soft: "var(--red-soft)" },
+        blue: { DEFAULT: "var(--blue)", soft: "var(--blue-soft)" },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
+      borderRadius: { DEFAULT: "4px", sm: "2px" },
       keyframes: {
-        blink: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0" },
-        },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
-        "marquee-reverse": {
-          from: { transform: "translateX(-50%)" },
-          to: { transform: "translateX(0)" },
-        },
-        "pulse-dot": {
-          "0%, 100%": { opacity: "1", boxShadow: "0 0 0 0 rgba(52,211,153,0.5)" },
-          "50%": { opacity: "0.7", boxShadow: "0 0 0 6px rgba(52,211,153,0)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-14px)" },
+        blink: { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
+        "toast-in": {
+          from: { opacity: "0", transform: "translateY(6px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        blink: "blink 1s step-end infinite",
-        marquee: "marquee 36s linear infinite",
-        "marquee-reverse": "marquee-reverse 30s linear infinite",
-        "pulse-dot": "pulse-dot 2s ease-in-out infinite",
-        float: "float 4s ease-in-out infinite",
+        blink: "blink 1.1s step-end infinite",
+        "toast-in": "toast-in 160ms ease-out",
       },
     },
   },
