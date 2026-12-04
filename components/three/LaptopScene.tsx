@@ -410,24 +410,51 @@ function Laptop({ control, motionOff }: { control: LaptopControl; motionOff: boo
   );
 }
 
+/**
+ * Mengukur laju frame setelah masa pemanasan. Bila median di bawah ~20 fps,
+ * scene dihentikan lewat onSlow dan halaman memakai laptop datar.
+ */
+function PerfGuard({ onSlow }: { onSlow: () => void }) {
+  const st = useRef({ last: 0, start: 0, samples: [] as number[], done: false });
+  useFrame(() => {
+    const s = st.current;
+    if (s.done) return;
+    const now = performance.now();
+    if (!s.start) s.start = now;
+    const dt = now - s.last;
+    s.last = now;
+    // Abaikan 1,5 dtk pertama (kompilasi shader, upload tekstur) dan jeda panjang (tab disembunyikan).
+    if (now - s.start < 1500 || dt > 250 || dt <= 0) return;
+    s.samples.push(dt);
+    if (s.samples.length >= 70) {
+      s.done = true;
+      const sorted = [...s.samples].sort((a, b) => a - b);
+      if (sorted[Math.floor(sorted.length / 2)] > 50) onSlow();
+    }
+  });
+  return null;
+}
+
 export default function LaptopScene({
   motionOff,
   active,
   control,
   onReady,
   onFail,
+  onSlow,
 }: {
   motionOff: boolean;
   active: boolean;
   control: LaptopControl;
   onReady: () => void;
   onFail: () => void;
+  onSlow: () => void;
 }) {
   return (
     <Canvas
       className="!absolute inset-0"
       frameloop={active ? (motionOff ? "demand" : "always") : "never"}
-      dpr={[1, 2]}
+      dpr={[1, 1.75]}
       camera={{ fov: 30, near: 1, far: 60, position: [0, 3.0, 9.4] }}
       gl={{ antialias: true, alpha: true, powerPreference: "default" }}
       onCreated={({ gl, camera }) => {
@@ -442,6 +469,7 @@ export default function LaptopScene({
     >
       <Studio />
       <Laptop control={control} motionOff={motionOff} />
+      {motionOff ? null : <PerfGuard onSlow={onSlow} />}
     </Canvas>
   );
 }
