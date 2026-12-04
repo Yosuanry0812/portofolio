@@ -1,56 +1,57 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
-import { ThemeProvider } from "@/lib/theme";
 import { I18nProvider } from "@/lib/i18n";
-import SkipLink from "@/components/SkipLink";
 import "./globals.css";
-import "./workspace.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const title = `${profile.nama} — Full-Stack Developer, Bali`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: {
-    default: `Portofolio ${profile.nama}`,
-    template: `%s — Portofolio ${profile.nama}`,
-  },
+  title: { default: title, template: `%s — ${profile.nama}` },
   description: profile.tagline,
   keywords: [
     "portfolio",
-    "developer",
-    profile.peran,
+    "full-stack developer",
+    "Bali",
     "Next.js",
-    "React",
-    "TypeScript",
+    "Laravel",
+    "React Native",
+    "three.js",
     profile.githubUsername,
   ],
   authors: [{ name: profile.nama }],
-  icons: {
-    icon: profile.foto,
-    apple: profile.foto,
-  },
+  icons: { icon: profile.foto, apple: profile.foto },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: profile.siteUrl,
-    siteName: `Portofolio ${profile.nama}`,
-    title: `Portofolio ${profile.nama}`,
+    siteName: profile.nama,
+    title,
     description: profile.tagline,
-    images: [{ url: profile.foto, width: 1200, height: 630, alt: profile.nama }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Portofolio ${profile.nama}`,
+    title,
     description: profile.tagline,
-    images: [profile.foto],
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111510",
+  themeColor: "#0a0c10",
+  colorScheme: "dark",
 };
 
 const jsonLd = {
@@ -59,30 +60,42 @@ const jsonLd = {
   name: profile.nama,
   jobTitle: profile.peran,
   url: profile.siteUrl,
-  sameAs: profile.socials.map((s) => s.url),
+  address: { "@type": "PostalAddress", addressRegion: "Bali", addressCountry: "ID" },
+  sameAs: profile.socials
+    .map((s) => s.url)
+    .filter((url) => url.startsWith("https://") && !url.includes("wa.me")),
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" data-motion="on" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-motion="on"
+      className={`${geist.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.dataset.motion=localStorage.getItem('portfolio-motion-v1')==='off'?'off':'on';var t=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: light)').matches;var d=t?t==='dark':!m;document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){}})()`,
+            __html: `(function(){try{var off=localStorage.getItem('portfolio-motion-v1')==='off';document.documentElement.dataset.motion=off?'off':'on';if(!off&&!sessionStorage.getItem('portfolio-boot-v1'))document.documentElement.dataset.boot='1'}catch(e){}})()`,
           }}
         />
       </head>
-      <body className={`${inter.variable} ${jetbrains.variable} font-sans`}>
-        <ThemeProvider>
-          <I18nProvider>
-            <SkipLink />
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-            {children}
-          </I18nProvider>
-        </ThemeProvider>
+      <body>
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}#boot{display:none!important}`}</style>
+        </noscript>
+        <I18nProvider>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          />
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

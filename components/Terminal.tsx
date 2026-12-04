@@ -584,7 +584,7 @@ export default function Terminal() {
 
   return (
     <div
-      className="panel fade-in mt-10 overflow-hidden font-mono text-[0.8125rem] leading-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]"
+      className="panel fade-in mt-3 overflow-hidden font-mono text-[0.8125rem] leading-6 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]"
       style={{ "--d": "640ms" } as React.CSSProperties}
       onClick={() => input.current?.focus({ preventScroll: true })}
     >
