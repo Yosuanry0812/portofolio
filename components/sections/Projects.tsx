@@ -90,7 +90,7 @@ function ProjectRow({
                 href={`${project.repo}/commit/${project.commit}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
+                className="-my-2 inline-block py-2 text-muted underline decoration-line-strong underline-offset-4 hover:text-fg"
               >
                 {project.commit.slice(0, 7)}
               </a>

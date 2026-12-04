@@ -601,7 +601,7 @@ export default function Terminal() {
         ref={scroller}
         role="log"
         aria-live="polite"
-        className="h-[280px] overflow-y-auto overscroll-contain px-4 py-3 md:h-[330px]"
+        className="h-[220px] overflow-y-auto overscroll-contain px-4 py-3 sm:h-[280px] md:h-[330px]"
       >
         {lines.map((line) => (
           <div key={line.id} className="break-words">

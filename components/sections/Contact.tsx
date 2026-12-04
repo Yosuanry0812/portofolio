@@ -93,9 +93,9 @@ export default function Contact() {
                   key={row.key}
                   className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line py-3 font-mono text-sm"
                 >
-                  <span className="w-20 shrink-0 text-dim">{row.key}</span>
-                  <span className="min-w-0 flex-1 break-all text-fg">{row.value}</span>
-                  <span className="flex items-center gap-1">
+                  <span className="w-full shrink-0 text-xs text-dim sm:w-20 sm:text-sm">{row.key}</span>
+                  <span className="min-w-0 basis-full break-words text-fg sm:basis-0 sm:flex-1 sm:break-all">{row.value}</span>
+                  <span className="-ml-2 flex items-center gap-1 sm:ml-0">
                     {row.copy ? (
                       <button
                         type="button"

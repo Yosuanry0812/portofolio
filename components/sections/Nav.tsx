@@ -104,7 +104,7 @@ export default function Nav() {
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <a
           href="#top"
-          className="flex items-center font-mono text-sm text-fg"
+          className="flex min-h-[44px] items-center font-mono text-sm text-fg"
           aria-label="Yosuanry Simbolon"
         >
           <span className="text-green">yosuanry</span>

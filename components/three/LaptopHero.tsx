@@ -161,7 +161,7 @@ export default function LaptopHero() {
           WebkitMaskImage: "radial-gradient(ellipse 72% 70% at 50% 52%, #000 55%, transparent 100%)",
           maskImage: "radial-gradient(ellipse 72% 70% at 50% 52%, #000 55%, transparent 100%)",
         }}
-        className="relative h-[340px] w-full cursor-grab select-none overflow-hidden active:cursor-grabbing md:h-[520px]"
+        className="relative h-[260px] w-full cursor-grab sm:h-[340px] select-none overflow-hidden active:cursor-grabbing md:h-[520px]"
       >
         <div className={`absolute inset-0 p-2 transition-opacity duration-300 ${ready && !failed ? "opacity-0" : "opacity-100"}`}>
           <LaptopFallback />
